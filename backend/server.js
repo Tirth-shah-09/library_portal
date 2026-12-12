@@ -2,8 +2,9 @@ const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const Book = require("./models/Book");
-
-const MONGO_URI = "mongodb://localhost:27017/library";
+require('dotenv').config();
+const MONGO_URI = process.env.MONGO_URI;
+const port=process.env.PORT 
 
 const app = express();
 app.use(cors());
@@ -31,6 +32,6 @@ mongoose
   .connect(MONGO_URI)
   .then(() => {
     console.log("MongoDB connected");
-    app.listen(5000, () => console.log("Backend running on http://localhost:5000"));
+    app.listen(port, () => console.log(`Backend running on http://localhost:${port}`));
   })
   .catch((err) => console.log("MongoDB connection failed:", err.message));

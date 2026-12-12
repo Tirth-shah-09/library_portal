@@ -8,9 +8,11 @@ function App() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  
+  const URL = import.meta.env.VITE_API_URL;
+  console.log(URL)
   useEffect(() => {
-    fetch("http://localhost:5000/api/books")
+    fetch(`${URL}/api/books`)
       .then((res) => {
         if (!res.ok) throw new Error("Server error");
         return res.json();
@@ -23,7 +25,7 @@ function App() {
         setError("Could not load books. Is the backend running?");
         setLoading(false);
       });
-  }, []);
+  }, [URL]);
 
   const filteredBooks = books.filter(
     (book) =>
